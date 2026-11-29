@@ -17,7 +17,9 @@ function maksaCenti(dienas, students = false) {
 }
 
 function nedelasDiena(diena, pirmaDiena = 3) {
-  return (pirmaDiena + diena - 1) % 7;
+  // JavaScript operators % saglabā negatīvu atlikumu: -1 % 7 = -1.
+  // Pieskaitot 7 un atkārtoti lietojot % 7, iegūstam 6.
+  return ((pirmaDiena + diena - 1) % 7 + 7) % 7;
 }
 
 function topKavetaji(maksas) {
