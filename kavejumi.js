@@ -36,7 +36,10 @@ function formatetEur(centi) {
 }
 
 function kopsavilkums(maksas) {
-  if (!maksas) {
+  // Tukšs masīvs [] JavaScript tiek uzskatīts par patiesu vērtību,
+  // tāpēc !maksas ir false un funkcija turpina izpildi.
+  // Pārbaudot masīva garumu, var noteikt, vai tas ir tukšs.
+  if (!maksas || maksas.length === 0) {
     return "Nav kavējumu";
   }
   const kopa = maksas.reduce((a, b) => a + b, 0);
