@@ -52,4 +52,22 @@ function kopsavilkums(maksas) {
   return `${maksas.length} kavējumi, kopā ${formatetEur(kopa)}`;
 }
 
-module.exports = { kavetasDienas, maksaCenti, nedelasDiena, topKavetaji, formatetEur, kopsavilkums };
+function kavetasDarbaDienas(termins, atdots, pirmaDiena = 3, svetki = []) {
+  if (atdots <= termins) {
+    return 0;
+  }
+  const svetkuDienas = new Set(svetki);
+  let darbaDienas = 0;
+  for (let d = termins + 1; d <= atdots; d++) {
+    if (nedelasDiena(d, pirmaDiena) === 6) {
+      continue;
+    }
+    if (svetkuDienas.has(d)) {
+      continue;
+    }
+    darbaDienas++;
+  }
+  return darbaDienas;
+}
+
+module.exports = { kavetasDienas, maksaCenti, nedelasDiena, topKavetaji, formatetEur, kopsavilkums, kavetasDarbaDienas };
