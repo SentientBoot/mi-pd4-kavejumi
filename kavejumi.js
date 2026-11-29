@@ -23,7 +23,10 @@ function nedelasDiena(diena, pirmaDiena = 3) {
 }
 
 function topKavetaji(maksas) {
-  return [...maksas].sort().reverse().slice(0, 3);
+  // sort() pēc noklusējuma kārto skaitļus kā tekstu,
+  // tāpēc reverse() rezultātā iegūst [9, 500, 45, 120].
+  // sort((a, b) => b - a) kārto skaitliski dilstošā secībā.
+  return [...maksas].sort((a, b) => b - a).slice(0, 3);
 }
 
 function formatetEur(centi) {
