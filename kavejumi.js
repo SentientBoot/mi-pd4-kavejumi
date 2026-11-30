@@ -1,6 +1,7 @@
 // Bibliotēkas kavējumu maksa. Autors: iepriekšējais izstrādātājs.
 const DIENAS_MAKSA_CENTI = 15;
 const MAX_MAKSA_CENTI = 500;
+const MAX_STUDENTU_CENTI = 300;
 
 function kavetasDienas(termins, atdots) {
   return Math.max(0, atdots - termins);
@@ -8,10 +9,11 @@ function kavetasDienas(termins, atdots) {
 
 function maksaCenti(dienas, students = false) {
   let maksa = dienas * DIENAS_MAKSA_CENTI;
-  if (students) {
+  if (students === true) {
     // Math.round(45 / 2) noapaļo 22.5 uz 23.
     // Math.floor(45 / 2) noapaļo uz leju, iegūstot 22.
     maksa = Math.floor(maksa / 2);
+    return Math.min(maksa, MAX_STUDENTU_CENTI);
   }
   return Math.min(maksa, MAX_MAKSA_CENTI);
 }
